@@ -1,0 +1,17 @@
+{
+  "name": "chatbot-tester",
+  "version": "1.0.0",
+  "description": "Simple chatbot web app for testing API keys",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": ["chatbot", "api", "testing"],
+  "author": "sena168",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
