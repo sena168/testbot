@@ -155,7 +155,7 @@ class ChatbotTester {
             };
             headers['Authorization'] = `Bearer ${this.apiKey}`;
         } else if (isGeminiAPI) {
-            // Gemini API format
+            // Gemini API format - try different model
             requestBody = {
                 contents: [
                     {
@@ -185,6 +185,7 @@ class ChatbotTester {
 
         if (!response.ok) {
             const errorText = await response.text();
+            console.error('API Error Response:', errorText);
             throw new Error(`API call failed: ${response.status} ${response.statusText} - ${errorText}`);
         }
 
@@ -270,7 +271,7 @@ class ChatbotTester {
         // Fill in Gemini API Key from external-notes.md
         this.botNameInput.value = 'Google Gemini Pro';
         this.apiKeyInput.value = 'AIzaSyBahnzQ2B1PcOUy8HyQgAeYf7nQS4JEUsY';
-        this.apiEndpointInput.value = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent';
+        this.apiEndpointInput.value = 'https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent';
         this.updateConfiguration();
 
         // Add a test message
