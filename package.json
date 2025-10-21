@@ -4,6 +4,7 @@
   "description": "Simple chatbot web app for testing API keys",
   "main": "server.js",
   "scripts": {
+    "predev": "npx kill-port 8000",
     "dev": "node server.js",
     "start": "node server.js",
     "serve": "python -m http.server 8000"

@@ -1,7 +1,6 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const url = require('url');
 
 const port = 8000;
 
@@ -19,7 +18,10 @@ const mimeTypes = {
 };
 
 const server = http.createServer((req, res) => {
-  let pathname = url.parse(req.url).pathname;
+  let pathname = req.url;
+  if (pathname === '/') {
+    pathname = '/index.html';
+  }
 
   // Default to index.html for root path
   if (pathname === '/') {
@@ -83,6 +85,8 @@ server.listen(port, () => {
   console.log('');
   console.log('📝 To stop the server, press Ctrl+C');
   console.log('🔧 Make sure to configure your API keys in the web interface');
+  console.log('');
+  console.log(`🔗 Click to open: http://localhost:${port}`);
 });
 
 // Graceful shutdown
