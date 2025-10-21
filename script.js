@@ -25,6 +25,7 @@ class ChatbotTester {
         this.testDeepSeek1Btn = document.getElementById('testDeepSeek1');
         this.testDeepSeek2Btn = document.getElementById('testDeepSeek2');
         this.testGeminiBtn = document.getElementById('testGemini');
+        this.testConnectionBtn = document.getElementById('testConnection');
         this.clearChatBtn = document.getElementById('clearChat');
     }
 
@@ -54,6 +55,9 @@ class ChatbotTester {
         }
         if (this.testGeminiBtn) {
             this.testGeminiBtn.addEventListener('click', () => this.testGeminiKey());
+        }
+        if (this.testConnectionBtn) {
+            this.testConnectionBtn.addEventListener('click', () => this.testAPIConnection());
         }
         if (this.clearChatBtn) {
             this.clearChatBtn.addEventListener('click', () => this.clearChat());
@@ -134,13 +138,18 @@ class ChatbotTester {
         // Detect API type based on endpoint
         const isDeepSeekAPI = this.apiEndpoint.includes('deepseek.com');
         const isGeminiAPI = this.apiEndpoint.includes('generativelanguage.googleapis.com');
+        const isConnectivityTest = this.apiEndpoint.includes('httpbin.org');
 
         let requestBody;
         let headers = {
             'Content-Type': 'application/json',
         };
 
-        if (isDeepSeekAPI) {
+        if (isConnectivityTest) {
+            // Simple connectivity test - no auth needed
+            requestBody = {};
+            headers = {};
+        } else if (isDeepSeekAPI) {
             // DeepSeek API uses OpenAI-compatible format
             requestBody = {
                 model: "deepseek-chat",
@@ -192,7 +201,10 @@ class ChatbotTester {
         const data = await response.json();
 
         // Handle different response formats
-        if (isDeepSeekAPI && data.choices && data.choices[0]) {
+        if (isConnectivityTest) {
+            // Simple connectivity test response
+            return `✅ Connectivity test successful! Response: ${JSON.stringify(data).substring(0, 100)}...`;
+        } else if (isDeepSeekAPI && data.choices && data.choices[0]) {
             // DeepSeek API response format
             return data.choices[0].message.content;
         } else if (isGeminiAPI && data.candidates && data.candidates[0]) {
@@ -278,6 +290,20 @@ class ChatbotTester {
         setTimeout(() => {
             this.addMessage('system', '🔧 Testing Gemini API Key...');
             this.userInput.value = 'Hello! Please respond with a simple test message.';
+            this.sendMessage();
+        }, 500);
+    }
+
+    testAPIConnection() {
+        // Simple API connectivity test
+        this.botNameInput.value = 'API Test';
+        this.apiKeyInput.value = 'test-key';
+        this.apiEndpointInput.value = 'https://httpbin.org/json';
+        this.updateConfiguration();
+
+        setTimeout(() => {
+            this.addMessage('system', '🔧 Testing basic connectivity...');
+            this.userInput.value = 'This is just a connectivity test.';
             this.sendMessage();
         }, 500);
     }
